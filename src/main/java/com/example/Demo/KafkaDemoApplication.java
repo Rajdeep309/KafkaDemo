@@ -7,8 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class KafkaDemoApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(KafkaDemoApplication.class, args);
+        SpringApplication.run(KafkaDemoApplication.class, args);
         System.out.println("hello world");
         System.out.println("hello world");
-	}
+        System.out.println("hello world added in feature");
+    }
 }
