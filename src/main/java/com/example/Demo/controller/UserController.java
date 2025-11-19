@@ -14,9 +14,10 @@ public class UserController {
         this.producer = producer;
     }
 
+    // This SAME API can send ANY type of data now
     @PostMapping
-    public String sendUser(@RequestBody UserModel userEvent) {
-        producer.send(userEvent);
-        return "User event sent successfully!";
+    public String sendUser(@RequestBody Object data) {
+        producer.send(data);
+        return "Message sent successfully!";
     }
 }

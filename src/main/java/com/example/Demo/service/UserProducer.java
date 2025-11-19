@@ -1,21 +1,19 @@
 package com.example.Demo.service;
 
-
-import com.example.Demo.model.UserModel;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
-
 @Service
 public class UserProducer {
 
-    private final KafkaTemplate<String, UserModel> kafkaTemplate;
+    private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    public UserProducer(KafkaTemplate<String, UserModel> kafkaTemplate) {
+    public UserProducer(KafkaTemplate<String, Object> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void   send(UserModel userModel) {
-        kafkaTemplate.send("test-topic", userModel);
-        System.out.println("✅ Sent event: " + userModel);
+    public void send(Object message) {
+        kafkaTemplate.send("test-topic-2", message);
+        System.out.println("✅ Sent event: " + message);
     }
 }
